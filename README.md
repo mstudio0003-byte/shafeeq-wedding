@@ -13,6 +13,7 @@ A single-page, responsive digital wedding invitation.
 | `bismillha.png`, `gold-ring.png`, `image.jpeg` | Artwork used by the page |
 | `music.mp3` | Optional background music (starts on tap, never autoplays) |
 | `nikkah.ics`, `reception.ics` | "Add to calendar" downloads |
+| `share-card.jpg` | 1200×630 link-preview image used by `og:image` |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
 
 `qa/`, `.backup/` and `.vscode/` are local tooling and are not published.
