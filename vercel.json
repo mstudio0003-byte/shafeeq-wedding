@@ -1,0 +1,10 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "redirects": [
+    {
+      "source": "/:path*",
+      "destination": "https://mstudio0003-byte.github.io/shafeeq-wedding/:path*",
+      "permanent": true
+    }
+  ]
+}

@@ -15,6 +15,7 @@ A single-page, responsive digital wedding invitation.
 | `nikkah.ics`, `reception.ics` | "Add to calendar" downloads |
 | `share-card.jpg` | 1200×630 link-preview image used by `og:image` |
 | `google-apps-script/Code.gs` | Server side that writes RSVPs into the Google Sheet |
+| `vercel.json` | If this repo is also deployed to Vercel, forwards every URL to the GitHub Pages site above |
 | `.nojekyll` | Tells GitHub Pages to serve files as-is |
 
 `qa/`, `.backup/` and `.vscode/` are local tooling and are not published.
