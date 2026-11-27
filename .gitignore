@@ -1,0 +1,8 @@
+# Local tooling and backups — not part of the published site
+qa/
+.backup/
+.vscode/
+_qa_f.mjs
+node_modules/
+.DS_Store
+Thumbs.db

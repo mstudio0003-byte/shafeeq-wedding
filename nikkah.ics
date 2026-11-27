@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shafeeq and Ifrath Ziya//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:nikkah-20261231@shafeeq-ifrath-ziya
+DTSTAMP:20261122T140000Z
+DTSTART:20261231T063000Z
+DURATION:PT1H
+SUMMARY:Nikkah - Shafeeq & Ifrath Ziya
+LOCATION:Venue shared on the map
+URL:https://maps.app.goo.gl/AMHxJpy6QmAXcAHTA?g_st=awb
+END:VEVENT
+END:VCALENDAR

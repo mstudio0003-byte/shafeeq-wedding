@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en" class="js is-loading">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+    <meta name="theme-color" content="#1c2422">
+    <meta name="color-scheme" content="light">
+    <meta name="description" content="Wedding invitation of Shafeeq &amp; Ifrath Ziya — join us as we celebrate our big day.">
+    <title>Shafeeq &amp; Ifrath Ziya — Wedding Invitation</title>
+    <meta name="format-detection" content="telephone=no,address=no,email=no">
+
+    <link rel="icon" type="image/png" href="gold-ring.png">
+    <link rel="apple-touch-icon" href="gold-ring.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <!-- The two images shown on the loader are fetched immediately, so the
+         first paint never waits for the main document to finish parsing -->
+    <link rel="preload" as="image" href="gold-ring.png" fetchpriority="high">
+    <link rel="preload" as="image" href="bismillha.png" fetchpriority="high">
+    <!-- Only the weights actually used, so the font payload stays small -->
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Great+Vibes&family=Jost:wght@400;500&display=swap" media="print" onload="this.media='all'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Great+Vibes&family=Jost:wght@400;500&display=swap"></noscript>
+
+    <!-- Critical CSS: just enough to paint the loader and hero instantly -->
+    <style>
+      :root{--ivory:#fbf7f1;--gold:#c2a062;--gold-light:#e3cf9e;--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--couple:"Great Vibes","Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost","Segoe UI",system-ui,sans-serif}
+      html{background:#1c2422}
+      html.is-loading,html.is-loading body{overflow:hidden;touch-action:none}
+      body{margin:0;background:var(--ivory);color:#33272a;font-family:var(--serif);overflow-x:hidden;-webkit-font-smoothing:antialiased}
+      .loader{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;color:var(--ivory);background:radial-gradient(80% 60% at 50% 0%,rgba(92,43,52,.5) 0%,transparent 62%),linear-gradient(165deg,#1c2422 0%,#26332f 45%,#141918 100%)}
+      .loader__rings{position:relative;width:96px;height:96px;display:grid;place-items:center;margin:0 auto 1.6rem}
+      .loader__halo{position:absolute;inset:6%;border-radius:50%;background:radial-gradient(closest-side,rgba(227,207,158,.28),transparent 72%);animation:loaderHalo 2.4s ease-in-out infinite}
+      .loader__ringimg{position:relative;width:92px;height:92px;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(0,0,0,.35))}
+      @keyframes loaderHalo{0%,100%{transform:scale(.85);opacity:.55}50%{transform:scale(1.12);opacity:1}}
+      .loader__bar{position:relative;width:15rem;max-width:100%;height:2px;margin:2.2rem auto 0;border-radius:999px;background:rgba(251,247,241,.14);overflow:hidden}
+      .loader__fill{position:absolute;inset:0;transform-origin:0 50%;transform:scaleX(0);background:linear-gradient(90deg,#b07a72,var(--gold-light));animation:loaderFill 3s cubic-bezier(.3,.1,.2,1) forwards}
+      @keyframes loaderFill{0%{transform:scaleX(0)}35%{transform:scaleX(.42)}70%{transform:scaleX(.78)}100%{transform:scaleX(1)}}
+      .loader__names{margin:0;font-family:var(--couple);font-size:2.2rem;font-weight:400}
+      .loader__bismillah{display:block;width:clamp(150px,28vw,230px);height:auto;margin:0 auto 1.6rem;filter:brightness(0) saturate(100%) invert(85%) sepia(22%) saturate(600%) hue-rotate(357deg) brightness(103%) contrast(90%)}
+      .loader__sub,.loader__label{margin:.45rem 0 0;font-family:var(--sans);font-size:.62rem;letter-spacing:.4em;text-transform:uppercase;opacity:.55}
+    </style>
+
+    <!-- Backstop: if the stylesheet is slow (not just this file), enable it;
+         the inline critical CSS already keeps the loader looking right. -->
+    <script>
+      setTimeout(function () {
+        var link = document.querySelector('link[data-main-css]');
+        if (link && link.media !== "all") link.media = "all";
+      }, 700);
+    </script>
+
+    <!-- Full stylesheet, non-blocking -->
+    <link rel="stylesheet" href="style.css" media="print" onload="this.media='all'" data-main-css>
+    <noscript><link rel="stylesheet" href="style.css"></noscript>
+
+    <!-- Without JS the loader would never leave and the entrance animations
+         would never play — make sure the invitation is still fully readable -->
+    <noscript>
+      <style>
+        html.is-loading, html.is-loading body { overflow: auto !important; touch-action: auto !important; }
+        html.is-loading .loader, .loader { display: none !important; }
+        .reveal, .js .reveal { opacity: 1 !important; transform: none !important; }
+        .hero__inner > *, .hero__names .char, .hero__names::before,
+        .couple__seal, .couple__seal .rings img, .countdown__cell,
+        .quote blockquote::before {
+          animation: none !important; opacity: 1 !important;
+          transform: none !important; filter: none !important;
+        }
+      </style>
+    </noscript>
+
+  <script>
+    /* Adds the .js / .is-loading classes before first paint, so the
+       loader is visible instantly. It is dismissed adaptively by the
+       script that sits right after the loader markup. */
+    document.documentElement.className += " js is-loading";
+  </script>
+</head>
+<body>
+
+  <!-- ====== Loading screen (adaptive 1.5s–3.2s, tap to skip) ====== -->
+  <div class="loader" id="loader" role="status" aria-live="polite" aria-label="Loading invitation">
+    <div class="loader__inner">
+      <img class="loader__bismillah" src="bismillha.png" alt="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" width="720" height="505" fetchpriority="high">
+
+      <div class="loader__rings" aria-hidden="true">
+        <span class="loader__halo"></span>
+        <img class="loader__ringimg" src="gold-ring.png" alt="" width="88" height="88" fetchpriority="high">
+      </div>
+
+      <p class="loader__names">Shafeeq <span class="loader__amp">&amp;</span> Ifrath&nbsp;Ziya</p>
+      <p class="loader__sub">Wedding Invitation</p>
+
+      <div class="loader__bar" aria-hidden="true">
+        <span class="loader__fill"></span>
+      </div>
+      <p class="loader__label">Loading</p>
+    </div>
+  </div>
+
+  <script>
+    /* ---------- Adaptive loader ----------
+       The curtain lifts as soon as the page is genuinely ready (fonts +
+       loader images), never earlier than 1.5s and never later than 3.2s.
+       A tap anywhere on the loader (or Escape/Enter/Space) skips the wait. */
+    (function () {
+      var root = document.documentElement;
+      var t0 = performance.now();
+      var MIN = 1500, MAX = 3200;
+      var dismissed = false;
+
+      function dismiss() {
+        if (dismissed) return;
+        dismissed = true;
+        root.classList.remove("is-loading");
+      }
+
+      var fontsReady = (document.fonts && document.fonts.ready)
+        ? Promise.race([
+            document.fonts.ready,
+            new Promise(function (res) { setTimeout(res, 2400); })
+          ])
+        : Promise.resolve();
+
+      var imgsReady = Promise.all(
+        Array.prototype.map.call(document.querySelectorAll(".loader img"), function (img) {
+          if (img.complete && img.naturalWidth > 0) return Promise.resolve();
+          return new Promise(function (res) {
+            img.addEventListener("load", res, { once: true });
+            img.addEventListener("error", res, { once: true });
+          });
+        })
+      );
+
+      Promise.all([fontsReady, imgsReady]).then(function () {
+        setTimeout(dismiss, Math.max(0, MIN - (performance.now() - t0)));
+      });
+      setTimeout(dismiss, MAX); /* hard cap — never trap the visitor */
+
+      var loader = document.getElementById("loader");
+      if (loader) {
+        loader.addEventListener("pointerdown", dismiss);
+        loader.addEventListener("click", dismiss);
+        window.addEventListener("keydown", function (e) {
+          if (e.key === "Escape" || e.key === "Enter" || e.key === " ") dismiss();
+        });
+      }
+    })();
+  </script>
+
+  <!-- ====== Scroll progress + ambient background ====== -->
+  <div class="progress" id="progress" aria-hidden="true"></div>
+  <div class="petals" id="petals" aria-hidden="true"></div>
+  <div class="ambient" aria-hidden="true">
+    <span></span><span></span><span></span>
+  </div>
+
+  <!-- ====== Hero ====== -->
+  <header class="hero" id="home">
+    <div class="hero__inner">
+      <p class="bismillah">
+        <img src="bismillha.png" alt="بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ" width="720" height="505" decoding="async">
+      </p>
+
+      <p class="hero__kicker">Together with our families</p>
+
+      <h1 class="hero__names">
+        <span class="name">Shafeeq</span>
+        <span class="amp">&amp;</span>
+        <span class="name name--long">Ifrath&nbsp;Ziya</span>
+      </h1>
+
+      <p class="hero__sub">request the honour of your presence</p>
+
+      <div class="hero__date">
+        <span class="line"></span>
+        <time datetime="2026-12-31T12:00">31 December 2026</time>
+        <span class="line"></span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ====== Invitation message ====== -->
+  <section class="section invite" id="invite">
+    <div class="container narrow reveal">
+      <p class="eyebrow">The Invitation</p>
+      <h2 class="section__title">A new beginning</h2>
+      <div class="ornament" aria-hidden="true">
+        <span></span><svg viewBox="0 0 24 24" width="18" height="18"><path d="M12 21s-7.5-4.7-9.5-9A5.3 5.3 0 0 1 12 6.6 5.3 5.3 0 0 1 21.5 12c-2 4.3-9.5 9-9.5 9z"/></svg><span></span>
+      </div>
+
+      <p class="lead">
+        With hearts full of gratitude, we invite you to share in the blessings
+        of our wedding day. Your presence and prayers mean the world to us.
+      </p>
+
+      <p class="script">In the name of Allah, the Most Beneficent, the Most Merciful</p>
+
+      <div class="couple">
+        <div class="couple__person reveal reveal--left" style="--d:.1s">
+          <p class="role">The Groom</p>
+          <h3>Shafeeq</h3>
+        </div>
+
+        <div class="couple__seal reveal reveal--zoom" style="--d:.3s" aria-hidden="true">
+          <span class="rings">
+            <img src="gold-ring.png" alt="" width="120" height="120" loading="lazy" decoding="async">
+          </span>
+        </div>
+
+        <div class="couple__person reveal reveal--right" style="--d:.45s">
+          <p class="role">The Bride</p>
+          <h3>Ifrath Ziya</h3>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Countdown ====== -->
+  <section class="section countdown" id="countdown">
+    <div class="container narrow reveal">
+      <p class="eyebrow light">Counting down to forever</p>
+      <h2 class="section__title light">Save the Date</h2>
+
+      <div class="countdown__grid" id="countdownGrid" aria-live="polite">
+        <div class="countdown__cell"><span class="num" id="cd-days">00</span><span class="lbl">Days</span></div>
+        <div class="countdown__cell"><span class="num" id="cd-hours">00</span><span class="lbl">Hours</span></div>
+        <div class="countdown__cell"><span class="num" id="cd-mins">00</span><span class="lbl">Minutes</span></div>
+        <div class="countdown__cell"><span class="num" id="cd-secs">00</span><span class="lbl">Seconds</span></div>
+      </div>
+
+      <p class="countdown__date">
+        <span>Thursday, 31 December 2026</span>
+        <span class="sep" aria-hidden="true">&middot;</span>
+        <span>Nikkah at 12:00 PM</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- ====== Events ====== -->
+  <section class="section events" id="events">
+    <div class="container">
+      <header class="section__head reveal" style="--d:.05s">
+        <p class="eyebrow">The Celebrations</p>
+        <h2 class="section__title">Nikkah &amp; Reception</h2>
+      </header>
+
+      <div class="events__grid">
+        <article class="card card--feature card--tilt reveal" style="--d:.1s">
+          <p class="card__label">Nikkah</p>
+          <p class="card__date">Thursday, 31 December 2026</p>
+          <h3>12:00 PM</h3>
+          <p class="card__place">Venue shared on the map</p>
+          <a class="card__link" href="https://maps.app.goo.gl/AMHxJpy6QmAXcAHTA?g_st=awb" target="_blank" rel="noopener">
+            View Location &#8599;
+          </a>
+          <a class="card__link" href="nikkah.ics" download aria-label="Add Nikkah to calendar">
+            Add to Calendar
+          </a>
+        </article>
+
+        <article class="card card--tilt reveal" style="--d:.25s">
+          <p class="card__label">Reception</p>
+          <p class="card__date">Saturday, 2 January 2027</p>
+          <h3>Followed by Dinner</h3>
+          <p class="card__place">Fathima Manzil, Kadangod,<br>Pollayil, Cheruvathur</p>
+          <a class="card__link" href="https://maps.app.goo.gl/14oxj4CQsnCZwWF98?g_st=awb" target="_blank" rel="noopener">
+            View Location &#8599;
+          </a>
+          <a class="card__link" href="reception.ics" download aria-label="Add reception to calendar">
+            Add to Calendar
+          </a>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====== Quote ====== -->
+  <section class="section quote">
+    <div class="container narrow reveal reveal--zoom">
+      <blockquote>
+        &ldquo;And among His signs is this, that He created for you mates from
+        among yourselves, that you may dwell in tranquillity with them, and He
+        has put love and mercy between your hearts.&rdquo;
+        <cite>&mdash; Surah Ar-Rum, 30:21</cite>
+      </blockquote>
+    </div>
+  </section>
+
+  <!-- ====== RSVP ====== -->
+  <section class="section rsvp" id="rsvp">
+    <div class="container narrow reveal">
+      <header class="section__head">
+        <p class="eyebrow">RSVP</p>
+        <h2 class="section__title">Kindly respond</h2>
+        <p class="lead">Please reply by 25 December 2026.</p>
+      </header>
+
+      <form class="form" id="rsvpForm" novalidate>
+        <div class="field">
+          <label for="name">Full Name</label>
+          <input id="name" name="name" type="text" placeholder="Your name" required>
+        </div>
+
+        <div class="field">
+          <label for="email">Email or Phone</label>
+          <input id="email" name="contact" type="text" placeholder="How can we reach you?" required>
+        </div>
+
+        <div class="field">
+          <label for="guests">Number of Guests</label>
+          <select id="guests" name="guests">
+            <option value="1">Just me</option>
+            <option value="2">2 guests</option>
+            <option value="3">3 guests</option>
+            <option value="4">4 guests</option>
+            <option value="5">5+ guests</option>
+          </select>
+        </div>
+
+        <div class="field">
+          <span class="label">Will you attend?</span>
+          <div class="radios">
+            <label class="radio"><input type="radio" name="attend" value="yes" checked><span>Joyfully accept</span></label>
+            <label class="radio"><input type="radio" name="attend" value="no"><span>Regretfully decline</span></label>
+          </div>
+        </div>
+
+        <div class="field">
+          <label for="message">A Note for the Couple</label>
+          <textarea id="message" name="message" rows="3" placeholder="Send your wishes..."></textarea>
+        </div>
+
+        <button class="btn btn--full" type="submit">Send RSVP</button>
+        <p class="form__status" id="formStatus" role="status" aria-live="polite"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- ====== Footer ====== -->
+  <footer class="footer">
+    <p class="script">Shafeeq &amp; Ifrath Ziya</p>
+    <p class="footer__txt">31 &middot; 12 &middot; 2026 &nbsp;|&nbsp; 02 &middot; 01 &middot; 2027</p>
+    <p class="footer__small">Made with love &#10084;</p>
+  </footer>
+
+  <audio id="backgroundMusic" src="music.mp3" loop preload="none"></audio>
+  <button class="music-toggle" id="musicToggle" type="button" aria-label="Play background music" aria-pressed="false" aria-describedby="musicStatus">
+    <span aria-hidden="true">♫</span>
+    <span id="musicLabel">Play music</span>
+  </button>
+  <p class="music-status" id="musicStatus" role="status" aria-live="polite"></p>
+
+  <button class="to-top" id="toTop" type="button" aria-label="Back to top">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V6M6 12l6-6 6 6"/></svg>
+  </button>
+
+  <script>
+    var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+    /* ---------- Start every animation once the loader is gone ---------- */
+    (function () {
+      var root = document.documentElement;
+
+      function start() {
+        if (root.classList.contains("anim-go")) return;
+        root.classList.add("anim-go");
+        document.dispatchEvent(new Event("animstart"));
+        // Give the curtain a moment to clear, then play the hero entrance
+        setTimeout(function () {
+          document.body.classList.add("hero-go");
+        }, reduceMotion ? 0 : 320);
+      }
+
+      if (!root.classList.contains("is-loading")) {
+        start();
+      } else {
+        // Fires the moment the loader's class is removed (3s)
+        new MutationObserver(function (muts, obs) {
+          if (!root.classList.contains("is-loading")) {
+            obs.disconnect();
+            start();
+          }
+        }).observe(root, { attributes: true, attributeFilter: ["class"] });
+      }
+
+      // Safety: if anything ever stalls the loader, never leave the page paused
+      setTimeout(start, 5000);
+    })();
+
+    /* ---------- Background music: user-controlled, no autoplay ---------- */
+    (function () {
+      var audio = document.getElementById("backgroundMusic");
+      var button = document.getElementById("musicToggle");
+      var label = document.getElementById("musicLabel");
+      var status = document.getElementById("musicStatus");
+      var busy = false;
+      audio.volume = 0.3;
+
+      function sync() {
+        var playing = !audio.paused;
+        button.setAttribute("aria-pressed", String(playing));
+        button.setAttribute("aria-label", playing ? "Pause background music" : "Play background music");
+        label.textContent = playing ? "Pause music" : "Play music";
+      }
+      audio.addEventListener("play", sync);
+      audio.addEventListener("pause", sync);
+      button.addEventListener("click", async function () {
+        if (busy) return;
+        status.textContent = "";
+        if (!audio.paused) {
+          audio.pause();
+          return;
+        }
+        busy = true;
+        button.setAttribute("aria-busy", "true");
+        try {
+          if (audio.error) audio.load();
+          await audio.play();
+        } catch (error) {
+          status.textContent = error.name === "NotAllowedError"
+            ? "Tap Play music again to enable sound."
+            : "Music unavailable. Please check that music.mp3 is available.";
+          sync();
+        } finally {
+          busy = false;
+          button.removeAttribute("aria-busy");
+        }
+      });
+    })();
+
+    /* ---------- Smooth "Back to top" ---------- */
+    (function () {
+      var btn = document.getElementById("toTop");
+      if (!btn) return;
+      var queued = false;
+
+      function sync() {
+        var show = window.scrollY > window.innerHeight * 0.9;
+        btn.classList.toggle("is-shown", show);
+        queued = false;
+      }
+
+      window.addEventListener("scroll", function () {
+        if (!queued) { queued = true; requestAnimationFrame(sync); }
+      }, { passive: true });
+      sync();
+
+      btn.addEventListener("click", function () {
+        window.scrollTo({ top: 0, behavior: reduceMotion ? "auto" : "smooth" });
+      });
+    })();
+
+    /* Letter-split is only worth doing on faster devices — it adds DOM work */
+    var lightDevice = navigator.connection && navigator.connection.saveData
+      ? false
+      : (window.innerWidth > 900 || (navigator.hardwareConcurrency || 4) > 2);
+
+    /* ---------- Split hero names into animated letters ---------- */
+    (function () {
+      if (reduceMotion || !lightDevice) return;
+      var index = 0;
+      document.querySelectorAll(".hero__names .name").forEach(function (el) {
+        var text = el.textContent;
+        var frag = document.createDocumentFragment();
+        el.setAttribute("aria-label", text);
+        text.split("").forEach(function (ch) {
+          var span = document.createElement("span");
+          span.className = "char";
+          span.setAttribute("aria-hidden", "true");
+          span.style.setProperty("--i", index++);
+          span.textContent = ch === " " ? "\u00A0" : ch;
+          frag.appendChild(span);
+        });
+        el.textContent = "";
+        el.appendChild(frag);
+      });
+    })();
+
+    /* ---------- Countdown ---------- */
+    (function () {
+      var target = new Date("2026-12-31T12:00:00").getTime();
+      var grid = document.getElementById("countdownGrid");
+      var el = {
+        d: document.getElementById("cd-days"),
+        h: document.getElementById("cd-hours"),
+        m: document.getElementById("cd-mins"),
+        s: document.getElementById("cd-secs")
+      };
+
+      function pad(n) { return String(n).padStart(2, "0"); }
+
+      function set(node, value) {
+        if (node.textContent === value) return;
+        node.textContent = value;
+        if (reduceMotion) return;
+        node.classList.remove("is-flip");
+        node.classList.add("is-flip");
+      }
+
+      function tick() {
+        var diff = target - Date.now();
+        if (diff <= 0) {
+          grid.innerHTML = '<p class="countdown__done">Alhamdulillah — we are married! &#128149;</p>';
+          clearInterval(timer);
+          return;
+        }
+        set(el.d, pad(Math.floor(diff / 86400000)));
+        set(el.h, pad(Math.floor(diff / 3600000) % 24));
+        set(el.m, pad(Math.floor(diff / 60000) % 60));
+        set(el.s, pad(Math.floor(diff / 1000) % 60));
+      }
+
+      /* Pause the clock while the page is hidden — no wasted wake-ups */
+      document.addEventListener("visibilitychange", function () {
+        if (document.hidden) {
+          clearInterval(timer);
+          timer = null;
+        } else {
+          tick();
+          if (!timer) timer = setInterval(tick, 1000);
+        }
+      });
+
+      tick();
+      var timer = setInterval(tick, 1000);
+    })();
+
+    /* ---------- Scroll reveal (starts with everything else, after the loader) ---------- */
+    (function () {
+      var items = document.querySelectorAll(".reveal");
+      var started = false;
+
+      function start() {
+        if (started) return;
+        started = true;
+        if (!("IntersectionObserver" in window)) {
+          items.forEach(function (i) { i.classList.add("is-visible"); });
+          return;
+        }
+        var io = new IntersectionObserver(function (entries) {
+          entries.forEach(function (e) {
+            if (e.isIntersecting) {
+              e.target.classList.add("is-visible");
+              io.unobserve(e.target);
+            }
+          });
+        }, { threshold: 0.15, rootMargin: "0px 0px -40px 0px" });
+        items.forEach(function (i) { io.observe(i); });
+      }
+
+      document.addEventListener("animstart", start, { once: true });
+      if (document.documentElement.classList.contains("anim-go")) start();
+    })();
+
+    /* ---------- Scroll progress bar ---------- */
+    (function () {
+      var bar = document.getElementById("progress");
+      if (!bar) return;
+      var queued = false;
+      function update() {
+        var max = document.documentElement.scrollHeight - window.innerHeight;
+        var ratio = max > 0 ? window.scrollY / max : 0;
+        bar.style.transform = "scaleX(" + Math.min(Math.max(ratio, 0), 1) + ")";
+        queued = false;
+      }
+      window.addEventListener("scroll", function () {
+        if (!queued) { queued = true; requestAnimationFrame(update); }
+      }, { passive: true });
+      update();
+    })();
+
+    /* ---------- Pointer tilt on event cards ---------- */
+    (function () {
+      if (reduceMotion || !window.matchMedia("(pointer: fine)").matches) return;
+      if (window.innerWidth < 900) return;
+      document.querySelectorAll(".card--tilt").forEach(function (card) {
+        card.addEventListener("mousemove", function (e) {
+          card._evt = e;
+          if (card._raf) return;
+          card._raf = requestAnimationFrame(function () {
+            card._raf = null;
+            var ev = card._evt;
+            if (!ev) return;
+            var r = card.getBoundingClientRect();
+            var px = (ev.clientX - r.left) / r.width - 0.5;
+            var py = (ev.clientY - r.top) / r.height - 0.5;
+            card.style.transform =
+              "perspective(900px) rotateX(" + (-py * 6).toFixed(2) + "deg) rotateY(" +
+              (px * 8).toFixed(2) + "deg) translateY(-4px)";
+          });
+        });
+        card.addEventListener("mouseleave", function () {
+          card._evt = null;
+          if (card._raf) { cancelAnimationFrame(card._raf); card._raf = null; }
+          card.style.transform = "";
+        });
+      });
+    })();
+
+    /* ---------- Petal burst ---------- */
+    function petalBurst(count) {
+      if (reduceMotion) return;
+      var layer = document.getElementById("petals");
+      if (!layer) return;
+      for (var i = 0; i < count; i++) {
+        var p = document.createElement("span");
+        p.style.left = Math.random() * 100 + "vw";
+        p.style.setProperty("--x", (Math.random() * 160 - 80).toFixed(0) + "px");
+        p.style.animationDelay = (Math.random() * 0.9).toFixed(2) + "s";
+        p.style.animationDuration = (2.8 + Math.random() * 1.8).toFixed(2) + "s";
+        p.style.opacity = 0;
+        layer.appendChild(p);
+        (function (node) {
+          node.addEventListener("animationend", function () { node.remove(); });
+        })(p);
+      }
+    }
+
+    /* ---------- RSVP form ---------- */
+    (function () {
+      var form = document.getElementById("rsvpForm");
+      var status = document.getElementById("formStatus");
+
+      function markField(input, invalid) {
+        var field = input.closest(".field");
+        if (!field) return;
+        field.classList.remove("is-invalid");
+        if (invalid) {
+          void field.offsetWidth;
+          field.classList.add("is-invalid");
+        }
+      }
+
+      form.addEventListener("input", function (e) {
+        if (e.target.closest) markField(e.target, false);
+      });
+
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        status.className = "form__status";
+
+        var name = form.name.value.trim();
+        var contact = form.contact.value.trim();
+        var attend = form.attend.value;
+
+        if (!name || !contact) {
+          status.textContent = "Please fill in your name and contact details.";
+          status.classList.add("is-error");
+          if (!name) markField(form.name, true);
+          if (!contact) markField(form.contact, true);
+          return;
+        }
+
+        if (attend === "no") {
+          status.textContent = "Thank you for letting us know, " + name + ". You will be missed!";
+        } else {
+          status.textContent = "Thank you, " + name + "! Your RSVP has been received. We can't wait to celebrate with you.";
+          petalBurst(28);
+        }
+        status.classList.add("is-success");
+        form.reset();
+      });
+    })();
+  </script>
+</body>
+</html> 

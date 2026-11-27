@@ -1,0 +1,14 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Shafeeq and Ifrath Ziya//Wedding Invitation//EN
+CALSCALE:GREGORIAN
+BEGIN:VEVENT
+UID:reception-20270102@shafeeq-ifrath-ziya
+DTSTAMP:20261122T140000Z
+DTSTART;VALUE=DATE:20270102
+DTEND;VALUE=DATE:20270103
+SUMMARY:Reception Dinner - Shafeeq & Ifrath Ziya
+LOCATION:Fathima Manzil\, Kadangod\, Pollayil\, Cheruvathur
+URL:https://maps.app.goo.gl/14oxj4CQsnCZwWF98?g_st=awb
+END:VEVENT
+END:VCALENDAR
