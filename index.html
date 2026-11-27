@@ -314,7 +314,14 @@
         <p class="lead">Please reply by 25 December 2026.</p>
       </header>
 
-      <form class="form" id="rsvpForm" novalidate>
+      <!-- Submissions post to the Google Apps Script web app in
+           google-apps-script/Code.gs. Paste its /exec URL into data-endpoint. -->
+      <form class="form" id="rsvpForm" novalidate data-endpoint="">
+        <div class="hp" aria-hidden="true">
+          <label for="rsvpCompany">Company</label>
+          <input id="rsvpCompany" name="company" type="text" tabindex="-1" autocomplete="off">
+        </div>
+
         <div class="field">
           <label for="name">Full Name</label>
           <input id="name" name="name" type="text" placeholder="Your name" required>
@@ -332,7 +339,7 @@
             <option value="2">2 guests</option>
             <option value="3">3 guests</option>
             <option value="4">4 guests</option>
-            <option value="5">5+ guests</option>
+            <option value="5+">5+ guests</option>
           </select>
         </div>
 
@@ -639,6 +646,20 @@
     (function () {
       var form = document.getElementById("rsvpForm");
       var status = document.getElementById("formStatus");
+      if (!form || !status) return;
+
+      var submitBtn = form.querySelector('button[type="submit"]');
+      var nameInput = form.elements.namedItem("name");
+      var contactInput = form.elements.namedItem("contact");
+      var guestsInput = form.elements.namedItem("guests");
+      var messageInput = form.elements.namedItem("message");
+      var honeypot = form.elements.namedItem("company");
+      var busy = false;
+
+      function setStatus(message, kind) {
+        status.textContent = message;
+        status.className = "form__status" + (kind ? " is-" + kind : "");
+      }
 
       function markField(input, invalid) {
         var field = input.closest(".field");
@@ -656,28 +677,90 @@
 
       form.addEventListener("submit", function (e) {
         e.preventDefault();
-        status.className = "form__status";
+        if (busy) return;
 
-        var name = form.name.value.trim();
-        var contact = form.contact.value.trim();
-        var attend = form.attend.value;
+        var name = nameInput.value.trim();
+        var contact = contactInput.value.trim();
+        var attendInput = form.querySelector('input[name="attend"]:checked');
+        var attend = attendInput ? attendInput.value : "yes";
+        var guests = guestsInput.value;
+        var message = messageInput.value.trim();
 
         if (!name || !contact) {
-          status.textContent = "Please fill in your name and contact details.";
-          status.classList.add("is-error");
-          if (!name) markField(form.name, true);
-          if (!contact) markField(form.contact, true);
+          setStatus("Please fill in your name and contact details.", "error");
+          if (!name) markField(nameInput, true);
+          if (!contact) markField(contactInput, true);
           return;
         }
 
-        if (attend === "no") {
-          status.textContent = "Thank you for letting us know, " + name + ". You will be missed!";
-        } else {
-          status.textContent = "Thank you, " + name + "! Your RSVP has been received. We can't wait to celebrate with you.";
-          petalBurst(28);
+        // Honeypot: hidden from people, so any value means a bot.
+        if (honeypot && honeypot.value) {
+          setStatus("Thank you, " + name + "! Your RSVP has been received.", "success");
+          form.reset();
+          return;
         }
-        status.classList.add("is-success");
-        form.reset();
+
+        // Read at submit time so a freshly pasted /exec URL works
+        // without extra steps (and tests can swap it in).
+        var endpoint = (form.getAttribute("data-endpoint") || "").trim();
+        if (!endpoint) {
+          setStatus("Online RSVP isn't connected just yet — please try again shortly.", "error");
+          return;
+        }
+
+        var payload = new URLSearchParams();
+        payload.append("name", name);
+        payload.append("contact", contact);
+        payload.append("attend", attend);
+        payload.append("guests", attend === "no" ? "0" : guests);
+        payload.append("message", message);
+
+        busy = true;
+        submitBtn.disabled = true;
+        submitBtn.textContent = "Sending…";
+        form.setAttribute("aria-busy", "true");
+        setStatus("Sending your RSVP…");
+
+        var controller = typeof AbortController === "function" ? new AbortController() : null;
+        var timer = setTimeout(function () {
+          if (controller) controller.abort();
+        }, 20000);
+
+        fetch(endpoint, {
+          method: "POST",
+          body: payload,
+          signal: controller ? controller.signal : undefined
+        })
+          .then(function (response) {
+            if (!response.ok) throw new Error("HTTP " + response.status);
+            return response.json();
+          })
+          .then(function (data) {
+            if (!data || data.result !== "success") {
+              throw new Error((data && data.message) || "The RSVP was not accepted.");
+            }
+            if (attend === "no") {
+              setStatus("Thank you for letting us know, " + name + ". You will be missed!", "success");
+            } else {
+              setStatus("Thank you, " + name + "! Your RSVP has been received. We can't wait to celebrate with you.", "success");
+              petalBurst(28);
+            }
+            form.reset();
+          })
+          .catch(function (error) {
+            var timedOut = error && error.name === "AbortError";
+            setStatus(timedOut
+              ? "That took too long. Please check your connection and try again."
+              : "Sorry, your RSVP couldn't be sent. Please try again in a moment.", "error");
+            if (window.console && console.error) console.error("RSVP submission failed:", error);
+          })
+          .finally(function () {
+            clearTimeout(timer);
+            busy = false;
+            submitBtn.disabled = false;
+            submitBtn.textContent = "Send RSVP";
+            form.removeAttribute("aria-busy");
+          });
       });
     })();
   </script>

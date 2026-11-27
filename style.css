@@ -1111,6 +1111,21 @@ html:not(.anim-go) .quote blockquote::before { opacity: 0; }
 .form__status.is-error { color: #a3323b; }
 .form__status.is-success { color: #2f6b4f; }
 
+/* Honeypot: off-screen for people, still visible to naive bots */
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.btn:disabled {
+  opacity: 0.65;
+  cursor: progress;
+  transform: none;
+}
+
 /* ==========================================================================
    Footer
    ========================================================================== */
